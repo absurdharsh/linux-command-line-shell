@@ -32,3 +32,29 @@ static void print_prompt(void) {
   fflush(stdout);
 }
 
+int main(void) {
+  char line[MAX_LINE_LEN];
+  init_signals();
+
+  while (1) {
+    reap_background_jobs();
+    print_prompt();
+    if (fgets(line, sizeof(line), stdin) == NULL) {
+      printf("\n");
+      break;
+    }
+
+    pipeline *pl = parse_line(line);
+    if (!pl) {
+      continue;
+    }
+
+    int status = execute_pipeline(pl);
+    free_pipeline(pl);
+
+    if (status == SHELL_EXIT_REQUESTED) {
+      break;
+    }
+  }
+  return SHELL_OK;
+}
