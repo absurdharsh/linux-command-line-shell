@@ -33,7 +33,7 @@ static void print_prompt(void) {
 }
 
 int main(void) {
-  char line[MAX_LINE_LEN];
+  char line[MAX_INPUT_LEN];
   init_signals();
 
   while (1) {
@@ -44,7 +44,7 @@ int main(void) {
       break;
     }
 
-    pipeline *pl = parse_line(line);
+    Pipeline *pl = parse_line(line);
     if (!pl) {
       continue;
     }
