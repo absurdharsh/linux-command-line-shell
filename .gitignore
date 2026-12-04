@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+*.o
+*.d
+*.out
+shell
+
+# Debug / core files
+core
+*.core
+vgcore.*
+
+# Editor / OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
